@@ -1,0 +1,94 @@
+---
+interface Service {
+  title: string;
+  description: string;
+  icon?: string;
+  image?: string;
+  href?: string;
+  featured?: boolean;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  services: Service[];
+  columns?: 2 | 3 | 4;
+  show_cta?: boolean;
+  cta?: { text: string; href: string };
+}
+
+const {
+  title = "{{services_section_title}}",
+  subtitle = "",
+  services = [],
+  columns = 3,
+  show_cta = false,
+  cta = { text: "Ver todos", href: "#" }
+} = Astro.props;
+
+const gridCols = {
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-2 lg:grid-cols-3",
+  4: "md:grid-cols-2 lg:grid-cols-4"
+};
+
+function hasValidImage(url: string | undefined): boolean {
+  return !!(url && typeof url === "string" && !url.includes("{{"));
+}
+
+function hasValidHref(href: string | undefined): boolean {
+  return !!(href && typeof href === "string" && !href.includes("{{"));
+}
+---
+
+<section class="section-padding bg-base-100" id="servicios" aria-label="Servicios">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">{title}</h2>
+      {subtitle && !subtitle.includes("{{") && (
+        <p class="text-lg opacity-70 max-w-2xl mx-auto">{subtitle}</p>
+      )}
+    </div>
+
+    <div class={`grid gap-6 ${gridCols[columns]}`}>
+      {services.map((service) => (
+        <div class="card bg-base-200 hover:shadow-lg transition-shadow">
+          {hasValidImage(service.image) && (
+            <figure class="px-6 pt-6">
+              <img
+                src={service.image}
+                alt={service.title}
+                class="rounded-xl h-40 w-full object-cover"
+                width="400"
+                height="160"
+                loading="lazy"
+              />
+            </figure>
+          )}
+          <div class="card-body">
+            {service.icon && (
+              <span class="text-4xl mb-2" aria-hidden="true">{service.icon}</span>
+            )}
+            <h3 class="card-title">{service.title}</h3>
+            <p class="opacity-70">{service.description}</p>
+            {hasValidHref(service.href) && (
+              <div class="card-actions justify-end mt-4">
+                <a href={service.href} class="btn btn-primary btn-sm">
+                  Más info
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {show_cta && cta?.text && (
+      <div class="text-center mt-12">
+        <a href={cta.href || "#"} class="btn btn-primary btn-lg">
+          {cta.text}
+        </a>
+      </div>
+    )}
+  </div>
+</section>

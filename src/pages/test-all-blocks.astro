@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+
+import HeroCentered from '../blocks/heroes/Centered.astro';
+import HeroSplitLeft from '../blocks/heroes/SplitLeft.astro';
+import ServicesGridCards from '../blocks/services/GridCards.astro';
+import ServicesBento from '../blocks/services/Bento.astro';
+import TestimonialsCardsGrid from '../blocks/testimonials/CardsGrid.astro';
+import FaqAccordion from '../blocks/faq/Accordion.astro';
+
+const testData = {
+  headline: "Clínica Dental Sonrisas",
+  subheadline: "Tu sonrisa es nuestra prioridad",
+  cta_primary: { text: "Agendar Cita", href: "#contacto" },
+  cta_secondary: { text: "Ver más", href: "#servicios" },
+  services: [
+    { title: "Limpieza Dental", description: "Limpieza profesional", icon: "🦷" },
+    { title: "Ortodoncia", description: "Brackets y alineadores", icon: "😁" },
+    { title: "Blanqueamiento", description: "Dientes más blancos", icon: "✨" },
+  ],
+  testimonials: [
+    { quote: "Excelente servicio", name: "María García", role: "Paciente" },
+    { quote: "Muy profesionales", name: "Juan López", role: "Paciente" },
+  ],
+  faqs: [
+    { question: "¿Cuál es el horario?", answer: "Lunes a Viernes 9-18h" },
+    { question: "¿Aceptan seguros?", answer: "Sí, todos los principales" },
+  ],
+};
+---
+
+<Layout title="Test All Blocks - SiteGen v2" theme="corporate">
+  <Header businessName="Test Blocks" phone="1234567890" />
+  <main>
+    <div class="bg-base-200 py-8 text-center">
+      <h1 class="text-3xl font-bold">Test de bloques existentes</h1>
+      <p class="mt-2 opacity-70">Heroes, Services, Testimonials, FAQ</p>
+    </div>
+
+    <section class="py-4 bg-warning/20">
+      <p class="text-center font-semibold">HERO - Centered</p>
+    </section>
+    <HeroCentered
+      headline={testData.headline}
+      subheadline={testData.subheadline}
+      cta_primary={testData.cta_primary}
+      cta_secondary={testData.cta_secondary}
+    />
+
+    <section class="py-4 bg-warning/20">
+      <p class="text-center font-semibold">HERO - Split Left</p>
+    </section>
+    <HeroSplitLeft
+      headline={testData.headline}
+      subheadline={testData.subheadline}
+      cta_primary={testData.cta_primary}
+      cta_secondary={testData.cta_secondary}
+    />
+
+    <section class="py-4 bg-warning/20">
+      <p class="text-center font-semibold">SERVICES - Grid Cards</p>
+    </section>
+    <ServicesGridCards
+      title="Nuestros Servicios"
+      subtitle="Soluciones para tu salud bucal"
+      services={testData.services}
+    />
+
+    <section class="py-4 bg-warning/20">
+      <p class="text-center font-semibold">SERVICES - Bento</p>
+    </section>
+    <ServicesBento
+      title="Servicios Bento"
+      subtitle="Layout destacado"
+      services={testData.services}
+    />
+
+    <section class="py-4 bg-warning/20">
+      <p class="text-center font-semibold">TESTIMONIALS - Cards Grid</p>
+    </section>
+    <TestimonialsCardsGrid
+      title="Lo que dicen nuestros clientes"
+      subtitle="Experiencias reales"
+      testimonials={testData.testimonials}
+    />
+
+    <section class="py-4 bg-warning/20">
+      <p class="text-center font-semibold">FAQ - Accordion</p>
+    </section>
+    <FaqAccordion
+      title="Preguntas Frecuentes"
+      subtitle="Resolvemos tus dudas"
+      faqs={testData.faqs}
+    />
+  </main>
+  <Footer businessName="Test Blocks" phone="1234567890" email="test@test.com" address="" city="" state="" />
+</Layout>

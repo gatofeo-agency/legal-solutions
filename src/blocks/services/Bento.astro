@@ -1,0 +1,91 @@
+---
+interface Service {
+  title: string;
+  description: string;
+  icon?: string;
+  image?: string;
+  href?: string;
+  featured?: boolean;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  services: Service[];
+}
+
+const {
+  title = "{{services_section_title}}",
+  subtitle = "",
+  services = []
+} = Astro.props;
+
+const processedServices = services.map((s, i) => ({
+  ...s,
+  featured: s.featured ?? (i === 0)
+}));
+
+function hasValidImage(url: string | undefined): boolean {
+  return !!(url && typeof url === "string" && !url.includes("{{"));
+}
+---
+
+<section class="section-padding bg-base-200" id="servicios" aria-label="Servicios">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">{title}</h2>
+      {subtitle && !subtitle.includes("{{") && (
+        <p class="text-lg opacity-70 max-w-2xl mx-auto">{subtitle}</p>
+      )}
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-[minmax(180px,auto)]">
+      {processedServices.map((service) => {
+        const isFeatured = service.featured;
+        const spanClass = isFeatured ? "md:col-span-2 md:row-span-2" : "";
+
+        return (
+          <div
+            class={`card bg-base-100 overflow-hidden group hover:shadow-xl transition-all ${spanClass}`}
+          >
+            {hasValidImage(service.image) && (
+              <figure class={`relative ${isFeatured ? "h-64" : "h-32"}`}>
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  width={isFeatured ? 600 : 400}
+                  height={isFeatured ? 256 : 128}
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-base-100/90 to-transparent" aria-hidden="true" />
+              </figure>
+            )}
+            <div class={`card-body ${service.image && hasValidImage(service.image) ? "-mt-12 relative z-10" : ""}`}>
+              {service.icon && (
+                <span class={isFeatured ? "text-5xl" : "text-3xl"} aria-hidden="true">
+                  {service.icon}
+                </span>
+              )}
+              <h3 class={`card-title ${isFeatured ? "text-2xl" : "text-lg"}`}>
+                {service.title}
+              </h3>
+              <p class={`opacity-70 ${isFeatured ? "" : "text-sm line-clamp-2"}`}>
+                {service.description}
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

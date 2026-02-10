@@ -1,0 +1,88 @@
+---
+interface Testimonial {
+  quote: string;
+  name: string;
+  role?: string;
+  avatar?: string;
+  company?: string;
+  featured?: boolean;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  testimonials: Testimonial[];
+  columns?: 2 | 3;
+}
+
+const {
+  title = "{{testimonials_title}}",
+  subtitle = "{{testimonials_subtitle}}",
+  testimonials = [],
+  columns = 3
+} = Astro.props;
+
+const gridCols = {
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-2 lg:grid-cols-3"
+};
+
+function hasValidAvatar(url: string | undefined): boolean {
+  return !!(url && typeof url === "string" && !url.includes("{{"));
+}
+
+function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((s) => s[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase() || "?";
+}
+
+const validTestimonials = testimonials.filter((t) => t.quote?.trim());
+---
+
+<section class="section-padding bg-base-100" id="testimonios" aria-label="Testimonios">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">{title}</h2>
+      {subtitle && !subtitle.includes("{{") && (
+        <p class="text-lg opacity-70 max-w-2xl mx-auto">{subtitle}</p>
+      )}
+    </div>
+
+    <div class={`grid gap-6 ${gridCols[columns]}`}>
+      {validTestimonials.map((t) => (
+        <div class="card bg-base-200 hover:shadow-lg transition-shadow">
+          <div class="card-body">
+            <p class="opacity-90 italic">"{t.quote}"</p>
+            <div class="flex items-center gap-4 mt-4">
+              {hasValidAvatar(t.avatar) ? (
+                <img
+                  src={t.avatar}
+                  alt={`Avatar de ${t.name}`}
+                  class="w-12 h-12 rounded-full object-cover"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-semibold">
+                  {getInitials(t.name)}
+                </div>
+              )}
+              <div>
+                <p class="font-semibold">{t.name}</p>
+                {(t.role || t.company) && (
+                  <p class="text-sm opacity-70">{[t.role, t.company].filter(Boolean).join(" · ")}</p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

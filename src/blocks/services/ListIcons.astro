@@ -1,0 +1,64 @@
+---
+interface Service {
+  title: string;
+  description: string;
+  icon?: string;
+  image?: string;
+  href?: string;
+  featured?: boolean;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  services: Service[];
+  show_cta?: boolean;
+  cta?: { text: string; href: string };
+}
+
+const {
+  title = "{{services_section_title}}",
+  subtitle = "",
+  services = [],
+  show_cta = false,
+  cta = { text: "Contactar", href: "#contacto" }
+} = Astro.props;
+---
+
+<section class="section-padding bg-base-200" id="servicios" aria-label="Servicios">
+  <div class="container-custom">
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <div class="lg:sticky lg:top-24">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">{title}</h2>
+        {subtitle && !subtitle.includes("{{") && (
+          <p class="text-lg opacity-70 mb-6">{subtitle}</p>
+        )}
+        {show_cta && cta?.text && (
+          <a href={cta.href || "#"} class="btn btn-primary">
+            {cta.text}
+          </a>
+        )}
+      </div>
+
+      <div class="space-y-6">
+        {services.map((service, index) => (
+          <div class="flex gap-4 p-4 rounded-xl bg-base-100 hover:shadow-md transition-shadow">
+            <div class="flex-shrink-0" aria-hidden="true">
+              {service.icon ? (
+                <span class="text-4xl">{service.icon}</span>
+              ) : (
+                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                  <span class="text-primary font-bold">{index + 1}</span>
+                </div>
+              )}
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg mb-1">{service.title}</h3>
+              <p class="opacity-70">{service.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

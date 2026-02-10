@@ -1,0 +1,62 @@
+---
+interface Props {
+  headline: string;
+  subheadline?: string;
+  cta_primary?: { text: string; href: string };
+  cta_secondary?: { text: string; href: string };
+  image?: string;
+  overlay_opacity?: number;
+}
+
+const {
+  headline = "{{headline}}",
+  subheadline = "{{hero_subtitle}}",
+  cta_primary = { text: "Contactar", href: "#contacto" },
+  cta_secondary = { text: "Ver más", href: "#servicios" },
+  image = "",
+  overlay_opacity = 0.5
+} = Astro.props;
+
+const hasImage = image && image.length > 0 && !image.includes("{{");
+---
+
+<section
+  class="hero min-h-[70vh] relative"
+  style={hasImage ? `background-image: url('${image}'); background-size: cover; background-position: center;` : undefined}
+  aria-label="Hero"
+>
+  {hasImage && (
+    <div
+      class="absolute inset-0"
+      style={`background-color: rgba(0,0,0,${overlay_opacity});`}
+      aria-hidden="true"
+    />
+  )}
+
+  <div class="hero-content text-center relative z-10">
+    <div class="max-w-2xl">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        {headline}
+      </h1>
+
+      {subheadline && !subheadline.includes("{{") && (
+        <p class="text-xl md:text-2xl mb-8 opacity-90">
+          {subheadline}
+        </p>
+      )}
+
+      <div class="flex flex-wrap gap-4 justify-center">
+        {cta_primary?.text && (
+          <a href={cta_primary.href || "#"} class="btn btn-primary btn-lg">
+            {cta_primary.text}
+          </a>
+        )}
+        {cta_secondary?.text && (
+          <a href={cta_secondary.href || "#"} class="btn btn-outline btn-lg">
+            {cta_secondary.text}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

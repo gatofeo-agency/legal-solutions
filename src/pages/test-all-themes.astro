@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+
+const themes = [
+  'light', 'dark', 'cupcake', 'bumblebee', 'emerald', 'corporate',
+  'synthwave', 'retro', 'cyberpunk', 'valentine', 'halloween',
+  'garden', 'forest', 'aqua', 'lofi', 'pastel', 'fantasy',
+  'wireframe', 'black', 'luxury', 'dracula', 'cmyk', 'autumn',
+  'business', 'acid', 'lemonade', 'night', 'coffee', 'winter',
+  'dim', 'nord', 'sunset'
+];
+---
+
+<Layout title="Test All Themes - SiteGen v2" theme="corporate">
+  <main class="min-h-screen bg-base-200 p-8">
+    <h1 class="text-3xl font-bold text-center mb-8">Test de todos los temas daisyUI</h1>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {themes.map((theme) => (
+        <div data-theme={theme} class="card bg-base-100 shadow-xl">
+          <div class="card-body">
+            <h2 class="card-title">{theme}</h2>
+            <p class="text-base-content/70 text-sm">Vista previa del tema</p>
+
+            <div class="flex flex-wrap gap-2 mt-4">
+              <button class="btn btn-primary btn-sm">Primary</button>
+              <button class="btn btn-secondary btn-sm">Secondary</button>
+              <button class="btn btn-accent btn-sm">Accent</button>
+            </div>
+
+            <div class="flex gap-2 mt-2 flex-wrap">
+              <span class="badge badge-primary">Badge</span>
+              <span class="badge badge-secondary">Badge</span>
+              <span class="badge badge-accent">Badge</span>
+            </div>
+
+            <progress class="progress progress-primary w-full mt-2" value="70" max="100"></progress>
+
+            <div class="form-control mt-2">
+              <input type="text" placeholder="Input" class="input input-bordered input-sm w-full" />
+            </div>
+
+            <div class="alert alert-info mt-2 py-2">
+              <span class="text-sm">Alert message</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+</Layout>

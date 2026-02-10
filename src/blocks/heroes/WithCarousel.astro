@@ -1,0 +1,102 @@
+---
+const DEFAULT_IMAGE = "https://placehold.co/1200x600/e2e8f0/64748b?text=Hero+Slide";
+
+interface Props {
+  headline: string;
+  subheadline?: string;
+  cta_primary?: { text: string; href: string };
+  images?: string[];
+  overlay_opacity?: number;
+}
+
+const {
+  headline = "{{headline}}",
+  subheadline = "{{hero_subtitle}}",
+  cta_primary = { text: "Contactar", href: "#contacto" },
+  images = [],
+  overlay_opacity = 0.5
+} = Astro.props;
+
+const validImages = Array.isArray(images)
+  ? images.filter((img) => img && typeof img === "string" && !img.includes("{{"))
+  : [];
+const slides = validImages.length > 0 ? validImages : [DEFAULT_IMAGE];
+const carouselId =
+  "hero-carousel-" +
+  (headline && !headline.includes("{{")
+    ? headline.replace(/\s+/g, "-").toLowerCase().slice(0, 20)
+    : "default").replace(/[^a-z0-9-]/g, "");
+---
+
+<section class="hero min-h-[70vh] relative overflow-hidden" aria-label="Hero with image carousel">
+  <div class="carousel carousel-center w-full absolute inset-0" id={carouselId}>
+    {slides.map((img, index) => (
+      <div
+        id={`${carouselId}-slide-${index}`}
+        class="carousel-item relative w-full min-h-[70vh]"
+      >
+        <img
+          src={img}
+          alt={index === 0 && headline && !headline.includes("{{") ? headline : `Slide ${index + 1}`}
+          class="w-full h-full object-cover min-h-[70vh]"
+          width="1200"
+          height="600"
+          loading={index === 0 ? "eager" : "lazy"}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div
+    class="absolute inset-0 z-10"
+    style={`background-color: rgba(0,0,0,${overlay_opacity});`}
+    aria-hidden="true"
+  />
+
+  <div class="hero-content text-center relative z-20">
+    <div class="max-w-2xl text-base-content">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        {headline}
+      </h1>
+
+      {subheadline && !subheadline.includes("{{") && (
+        <p class="text-xl md:text-2xl mb-8 opacity-90">
+          {subheadline}
+        </p>
+      )}
+
+      {cta_primary?.text && (
+        <a href={cta_primary.href || "#"} class="btn btn-primary btn-lg">
+          {cta_primary.text}
+        </a>
+      )}
+    </div>
+  </div>
+
+  {slides.length > 1 && (
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex gap-2" role="group" aria-label="Navegación del carrusel">
+      {slides.map((_, index) => (
+        <a
+          href={`#${carouselId}-slide-${index}`}
+          class="btn btn-circle btn-sm btn-ghost bg-white/30 hover:bg-white/50 border-none"
+          aria-label={`Ir a slide ${index + 1}`}
+        >
+          {index + 1}
+        </a>
+      ))}
+    </div>
+  )}
+</section>
+
+<script define:vars={{ carouselId, imageCount: slides.length }}>
+  if (imageCount > 1) {
+    let currentSlide = 0;
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % imageCount;
+      const slide = document.getElementById(`${carouselId}-slide-${currentSlide}`);
+      if (slide) {
+        slide.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+      }
+    }, 5000);
+  }
+</script>

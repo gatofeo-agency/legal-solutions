@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CardsGrid from '../blocks/testimonials/CardsGrid.astro';
+import Carousel from '../blocks/testimonials/Carousel.astro';
+import Featured from '../blocks/testimonials/Featured.astro';
+import List from '../blocks/testimonials/List.astro';
+
+const themes = [
+  'light', 'dark', 'corporate', 'cupcake', 'emerald', 'synthwave',
+  'retro', 'business', 'night', 'coffee', 'winter',
+];
+
+const testTestimonials = [
+  {
+    quote: "Excelente atención y resultados. El equipo es muy profesional y el trato cercano.",
+    name: "María García",
+    role: "Paciente",
+    company: "Clínica Dental",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face",
+    featured: true,
+  },
+  {
+    quote: "Llevo años confiando en ellos. Calidad y precios justos.",
+    name: "Carlos López",
+    role: "Cliente",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+  },
+  {
+    quote: "Recomiendo totalmente. Muy satisfecho con el servicio.",
+    name: "Ana Martínez",
+    role: "CEO",
+    company: "Tech Solutions",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face",
+  },
+  {
+    quote: "Profesionales de primera. Volveré sin dudarlo.",
+    name: "Roberto Sánchez",
+    role: "Cliente",
+  },
+  {
+    quote: "La mejor decisión que pude tomar para mi negocio.",
+    name: "Laura Fernández",
+    role: "Directora",
+    company: "Innovación SA",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face",
+  },
+];
+
+const testSection = {
+  title: "Lo que dicen nuestros clientes",
+  subtitle: "Experiencias reales de quienes confían en nosotros",
+};
+---
+
+<Layout title="Test Testimonials" theme="corporate">
+  <main class="min-h-screen">
+    <section class="section-padding bg-base-200">
+      <div class="container-custom">
+        <h2 class="text-2xl font-bold mb-4">Tema daisyUI</h2>
+        <div class="flex flex-wrap gap-2">
+          {themes.map((t) => (
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              data-theme-btn={t}
+              onclick={`document.documentElement.setAttribute('data-theme', '${t}')`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">1. Testimonials Cards Grid</h2>
+      <CardsGrid
+        title={testSection.title}
+        subtitle={testSection.subtitle}
+        testimonials={testTestimonials}
+        columns={3}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">2. Testimonials Carousel</h2>
+      <Carousel
+        title={testSection.title}
+        subtitle={testSection.subtitle}
+        testimonials={testTestimonials}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">3. Testimonials Featured</h2>
+      <Featured
+        title="Testimonio destacado"
+        subtitle="La voz de nuestros clientes"
+        testimonials={testTestimonials}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">4. Testimonials List</h2>
+      <List
+        title={testSection.title}
+        subtitle={testSection.subtitle}
+        testimonials={testTestimonials}
+      />
+    </section>
+  </main>
+</Layout>

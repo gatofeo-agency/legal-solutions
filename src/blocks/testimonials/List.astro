@@ -1,0 +1,85 @@
+---
+interface Testimonial {
+  quote: string;
+  name: string;
+  role?: string;
+  avatar?: string;
+  company?: string;
+  featured?: boolean;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  testimonials: Testimonial[];
+}
+
+const {
+  title = "{{testimonials_title}}",
+  subtitle = "{{testimonials_subtitle}}",
+  testimonials = []
+} = Astro.props;
+
+function hasValidAvatar(url: string | undefined): boolean {
+  return !!(url && typeof url === "string" && !url.includes("{{"));
+}
+
+function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((s) => s[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase() || "?";
+}
+
+const validTestimonials = testimonials.filter((t) => t.quote?.trim());
+---
+
+<section class="section-padding bg-base-200" id="testimonios" aria-label="Testimonios">
+  <div class="container-custom">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">{title}</h2>
+      {subtitle && !subtitle.includes("{{") && (
+        <p class="text-lg opacity-70 max-w-2xl mx-auto">{subtitle}</p>
+      )}
+    </div>
+
+    <div class="space-y-0">
+      {validTestimonials.map((t, index) => (
+        <div
+          class={`flex gap-6 p-6 rounded-xl ${index % 2 === 0 ? "bg-base-100" : "bg-base-100/80"} hover:shadow-md transition-shadow`}
+        >
+          <div class="flex-shrink-0" aria-hidden="true">
+            {hasValidAvatar(t.avatar) ? (
+              <img
+                src={t.avatar}
+                alt={`Avatar de ${t.name}`}
+                class="w-14 h-14 rounded-full object-cover"
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+            ) : (
+              <div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary font-semibold text-lg">
+                {getInitials(t.name)}
+              </div>
+            )}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="opacity-90 italic mb-2">"{t.quote}"</p>
+            <p class="font-semibold">{t.name}</p>
+            {(t.role || t.company) && (
+              <p class="text-sm opacity-70">{[t.role, t.company].filter(Boolean).join(" · ")}</p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {validTestimonials.length === 0 && (
+      <p class="text-center opacity-70">No hay testimonios para mostrar.</p>
+    )}
+  </div>
+</section>

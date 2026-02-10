@@ -1,0 +1,48 @@
+---
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  faqs: FaqItem[];
+}
+
+const {
+  title = "{{faq_title}}",
+  subtitle = "{{faq_subtitle}}",
+  faqs = []
+} = Astro.props;
+
+const validFaqs = faqs.filter(
+  (f) => f.question?.trim() && !String(f.question).includes("{{")
+);
+---
+
+<section class="section-padding bg-base-200" id="faq" aria-label="Preguntas frecuentes">
+  <div class="container-custom max-w-3xl">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">{title}</h2>
+      {subtitle && !subtitle.includes("{{") && (
+        <p class="text-lg opacity-70 max-w-2xl mx-auto">{subtitle}</p>
+      )}
+    </div>
+
+    {validFaqs.length > 0 ? (
+      <div class="border border-base-300 rounded-xl overflow-hidden bg-base-100">
+        {validFaqs.map((faq, index) => (
+          <div
+            class={`p-5 ${index < validFaqs.length - 1 ? "border-b border-base-300" : ""}`}
+          >
+            <h3 class="font-semibold text-lg mb-2">{faq.question}</h3>
+            <p class="opacity-90 text-sm">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p class="text-center opacity-70">No hay preguntas frecuentes para mostrar.</p>
+    )}
+  </div>
+</section>

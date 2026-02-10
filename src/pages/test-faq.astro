@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Accordion from '../blocks/faq/Accordion.astro';
+import List from '../blocks/faq/List.astro';
+import Cards from '../blocks/faq/Cards.astro';
+import Bordered from '../blocks/faq/Bordered.astro';
+
+const themes = [
+  'light', 'dark', 'corporate', 'cupcake', 'emerald', 'synthwave',
+  'retro', 'business', 'night', 'coffee', 'winter',
+];
+
+const testFaqs = [
+  {
+    question: "¿Cuáles son sus horarios de atención?",
+    answer: "Atendemos de Lunes a Viernes de 9:00 a 18:00 y Sábados de 9:00 a 14:00.",
+  },
+  {
+    question: "¿Aceptan todas las formas de pago?",
+    answer: "Sí, aceptamos efectivo, tarjetas de crédito/débito y transferencias bancarias.",
+  },
+  {
+    question: "¿Ofrecen garantía en sus servicios?",
+    answer: "Todos nuestros servicios cuentan con garantía de satisfacción.",
+  },
+  {
+    question: "¿Cómo puedo agendar una cita?",
+    answer: "Puedes contactarnos por teléfono, correo o a través del formulario de nuestra web.",
+  },
+  {
+    question: "¿Trabajan con seguros?",
+    answer: "Sí, trabajamos con las principales aseguradoras. Consúltenos su cobertura.",
+  },
+];
+
+const testSection = {
+  title: "Preguntas Frecuentes",
+  subtitle: "Resolvemos tus dudas",
+};
+---
+
+<Layout title="Test FAQ" theme="corporate">
+  <main class="min-h-screen">
+    <section class="section-padding bg-base-200">
+      <div class="container-custom">
+        <h2 class="text-2xl font-bold mb-4">Tema daisyUI</h2>
+        <div class="flex flex-wrap gap-2">
+          {themes.map((t) => (
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              data-theme-btn={t}
+              onclick={`document.documentElement.setAttribute('data-theme', '${t}')`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">1. FAQ Accordion</h2>
+      <Accordion
+        title={testSection.title}
+        subtitle={testSection.subtitle}
+        faqs={testFaqs}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">2. FAQ List</h2>
+      <List
+        title={testSection.title}
+        subtitle={testSection.subtitle}
+        faqs={testFaqs}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">3. FAQ Cards</h2>
+      <Cards
+        title={testSection.title}
+        subtitle={testSection.subtitle}
+        faqs={testFaqs}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">4. FAQ Bordered</h2>
+      <Bordered
+        title={testSection.title}
+        subtitle={testSection.subtitle}
+        faqs={testFaqs}
+      />
+    </section>
+  </main>
+</Layout>

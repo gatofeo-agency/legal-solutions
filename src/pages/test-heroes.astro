@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Centered from '../blocks/heroes/Centered.astro';
+import SplitLeft from '../blocks/heroes/SplitLeft.astro';
+import SplitRight from '../blocks/heroes/SplitRight.astro';
+import WithVideo from '../blocks/heroes/WithVideo.astro';
+import WithCarousel from '../blocks/heroes/WithCarousel.astro';
+
+const themes = [
+  'light', 'dark', 'corporate', 'cupcake', 'emerald', 'synthwave',
+  'retro', 'business', 'night', 'coffee', 'winter',
+];
+
+const testData = {
+  headline: "Bienvenido a tu nueva web",
+  subheadline: "Diseñamos experiencias digitales que convierten visitantes en clientes.",
+  cta_primary: { text: "Contactar", href: "#contacto" },
+  cta_secondary: { text: "Ver servicios", href: "#servicios" },
+  image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
+  images: [
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
+    "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80",
+    "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80",
+  ],
+  video_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  overlay_opacity: 0.5,
+};
+---
+
+<Layout title="Test Heroes" theme="corporate">
+  <main class="min-h-screen">
+    <section class="section-padding bg-base-200">
+      <div class="container-custom">
+        <h2 class="text-2xl font-bold mb-4">Tema daisyUI</h2>
+        <div class="flex flex-wrap gap-2">
+          {themes.map((t) => (
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              data-theme-btn={t}
+              onclick={`document.documentElement.setAttribute('data-theme', '${t}')`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">1. Hero Centered</h2>
+      <Centered
+        headline={testData.headline}
+        subheadline={testData.subheadline}
+        cta_primary={testData.cta_primary}
+        cta_secondary={testData.cta_secondary}
+        image={testData.image}
+        overlay_opacity={testData.overlay_opacity}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">2. Hero Split Left</h2>
+      <SplitLeft
+        headline={testData.headline}
+        subheadline={testData.subheadline}
+        cta_primary={testData.cta_primary}
+        cta_secondary={testData.cta_secondary}
+        image={testData.image}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">3. Hero Split Right</h2>
+      <SplitRight
+        headline={testData.headline}
+        subheadline={testData.subheadline}
+        cta_primary={testData.cta_primary}
+        cta_secondary={testData.cta_secondary}
+        image={testData.image}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">4. Hero With Video</h2>
+      <WithVideo
+        headline={testData.headline}
+        subheadline={testData.subheadline}
+        cta_primary={testData.cta_primary}
+        video_url={testData.video_url}
+        overlay_opacity={testData.overlay_opacity}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">5. Hero With Carousel</h2>
+      <WithCarousel
+        headline={testData.headline}
+        subheadline={testData.subheadline}
+        cta_primary={testData.cta_primary}
+        images={testData.images}
+        overlay_opacity={testData.overlay_opacity}
+      />
+    </section>
+  </main>
+</Layout>

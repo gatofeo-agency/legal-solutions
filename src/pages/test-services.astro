@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GridCards from '../blocks/services/GridCards.astro';
+import ListIcons from '../blocks/services/ListIcons.astro';
+import Carousel from '../blocks/services/Carousel.astro';
+import Bento from '../blocks/services/Bento.astro';
+
+const themes = [
+  'light', 'dark', 'corporate', 'cupcake', 'emerald', 'synthwave',
+  'retro', 'business', 'night', 'coffee', 'winter',
+];
+
+const testServices = [
+  {
+    title: "Limpieza Dental",
+    description: "Limpieza profesional con tecnología ultrasónica para una sonrisa más brillante.",
+    icon: "🦷",
+    image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600",
+    href: "#contacto",
+    featured: true,
+  },
+  {
+    title: "Ortodoncia",
+    description: "Brackets y alineadores invisibles para corregir la posición de tus dientes.",
+    icon: "😁",
+    image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600",
+    href: "#servicios",
+  },
+  {
+    title: "Blanqueamiento",
+    description: "Tratamiento profesional para dientes más blancos en una sola sesión.",
+    icon: "✨",
+    image: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600",
+  },
+  {
+    title: "Implantes",
+    description: "Solución permanente para reemplazar dientes perdidos con resultados naturales.",
+    icon: "🔧",
+  },
+  {
+    title: "Endodoncia",
+    description: "Tratamiento de conducto para salvar dientes dañados y eliminar el dolor.",
+    icon: "💉",
+  },
+  {
+    title: "Estética Dental",
+    description: "Carillas y diseño de sonrisa para una apariencia perfecta.",
+    icon: "💎",
+  },
+];
+
+const testSection = {
+  title: "Nuestros Servicios",
+  subtitle: "Ofrecemos atención dental de primera calidad",
+  cta: { text: "Agendar Cita", href: "#contacto" },
+};
+---
+
+<Layout title="Test Services" theme="corporate">
+  <main class="min-h-screen">
+    <section class="section-padding bg-base-200">
+      <div class="container-custom">
+        <h2 class="text-2xl font-bold mb-4">Tema daisyUI</h2>
+        <div class="flex flex-wrap gap-2">
+          {themes.map((t) => (
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              data-theme-btn={t}
+              onclick={`document.documentElement.setAttribute('data-theme', '${t}')`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">1. Services Grid Cards</h2>
+      <GridCards
+        title={testSection.title}
+        subtitle={testSection.subtitle}
+        services={testServices}
+        columns={3}
+        show_cta={true}
+        cta={testSection.cta}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">2. Services List Icons</h2>
+      <ListIcons
+        title="Lo que Hacemos"
+        subtitle="Más de 15 años de experiencia en odontología"
+        services={testServices}
+        show_cta={true}
+        cta={testSection.cta}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">3. Services Carousel</h2>
+      <Carousel
+        title="Explora Nuestros Servicios"
+        subtitle="Desliza para ver más"
+        services={testServices}
+      />
+    </section>
+
+    <section class="py-2">
+      <h2 class="text-3xl font-bold text-center mb-2 pt-8">4. Services Bento</h2>
+      <Bento
+        title="Servicios Destacados"
+        subtitle="Atención personalizada para cada paciente"
+        services={testServices}
+      />
+    </section>
+  </main>
+</Layout>

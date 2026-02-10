@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+import Block_0 from '../blocks/heroes/Centered.astro';
+import Block_1 from '../blocks/services/GridCards.astro';
+import Block_2 from '../blocks/testimonials/CardsGrid.astro';
+import Block_5 from '../blocks/faq/Accordion.astro';
+
+const theme = "garden";
+const siteTitle = "Legal Solutions Reynosa | Despacho Legal Especializado";
+const siteDescription = "Desde 1950 hemos sido el despacho de confianza para las familias de Reynosa y la frontera. Especializados en derecho penal, laboral y familiar, ofrecemos asesor";
+const canonical = "https://legal-solutions.pages.dev";
+const businessName = "Legal Solutions";
+const phone = "8991234567";
+const email = "legals@abogados.com";
+const address = "Morelos 500";
+const city = "Reynosa";
+const state = "";
+const navItems = [{"label": "Inicio", "href": "#"}, {"label": "Servicios", "href": "#servicios"}, {"label": "Nosotros", "href": "#nosotros"}, {"label": "Contacto", "href": "#contacto"}];
+
+const block0Props = {"headline": "Defendemos Tus Derechos en Reynosa", "subheadline": "Despacho legal con 70 a\u00f1os de experiencia sirviendo a las familias fronterizas", "cta_primary": {"text": "Consulta Gratuita", "href": "#contacto"}, "cta_secondary": {"text": "Ver m\u00e1s", "href": "#servicios"}};
+const block1Props = {"title": "Servicios Legales Especializados", "subtitle": "Protegemos tus derechos con experiencia y dedicaci\u00f3n en cada caso", "services": [{"title": "Derecho laboral", "description": "Despidos injustificados, demandas. ", "icon": "", "image": "", "href": "", "featured": false}, {"title": "Derecho mercantil", "description": "La mejor opcion para tu negocio", "icon": "", "image": "", "href": "", "featured": false}, {"title": "Consultoria legal", "description": "Asesoramiento gratuito", "icon": "", "image": "", "href": "", "featured": false}], "columns": 3, "show_cta": false, "cta": {"text": "Ver todos", "href": "#"}};
+const block2Props = {"title": "Lo Que Dicen Nuestros Clientes", "subtitle": "La confianza de generaciones de familias reynosenses nos respalda", "testimonials": [{"quote": "Me encanta!", "name": "Victor B", "role": "Todo fine", "avatar": "", "company": "", "featured": false}, {"quote": "Los mas profesionales", "name": "Raul B", "role": "Gran ayuda", "avatar": "", "company": "", "featured": false}], "columns": 3};
+const block5Props = {"title": "Preguntas Frecuentes", "subtitle": "Resolvemos las dudas m\u00e1s comunes sobre nuestros servicios legales", "faqs": [{"question": "Abren los sabados", "answer": "No. Siguiente pregunta"}, {"question": "Quien mato a napoleon", "answer": "No se sabe. "}]};
+const block8Props = {"headline": "Defendemos Tus Derechos en Reynosa", "subheadline": "Despacho legal con 70 a\u00f1os de experiencia sirviendo a las familias fronterizas", "cta_primary": {"text": "Consulta Gratuita", "href": "#contacto"}, "cta_secondary": {"text": "Ver m\u00e1s", "href": "#servicios"}};
+---
+
+<Layout title={siteTitle} description={siteDescription} theme={theme} canonical={canonical}>
+  <Header businessName={businessName} phone={phone} navItems={navItems} />
+  <main>
+    <Block_0 {...block0Props} />
+    <Block_1 {...block1Props} />
+    <Block_2 {...block2Props} />
+    <Block_5 {...block5Props} />
+    <Block_0 {...block8Props} />
+  </main>
+  <Footer businessName={businessName} phone={phone} email={email} address={address} city={city} state={state} />
+</Layout>

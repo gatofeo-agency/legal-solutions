@@ -1,0 +1,75 @@
+---
+interface Props {
+  headline: string;
+  subheadline?: string;
+  cta_primary?: { text: string; href: string };
+  video_url?: string;
+  overlay_opacity?: number;
+}
+
+const {
+  headline = "{{headline}}",
+  subheadline = "{{hero_subtitle}}",
+  cta_primary = { text: "Contactar", href: "#contacto" },
+  video_url = "",
+  overlay_opacity = 0.6
+} = Astro.props;
+
+const hasVideo = video_url && video_url.length > 0 && !video_url.includes("{{");
+const isYouTube = hasVideo && (video_url.includes("youtube.com") || video_url.includes("youtu.be"));
+const youtubeId = isYouTube
+  ? video_url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=))([^&\n?#]+)/)?.[1]
+  : null;
+---
+
+<section class="hero min-h-[70vh] relative overflow-hidden" aria-label="Hero with video background">
+  {hasVideo && !isYouTube && (
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      class="absolute inset-0 w-full h-full object-cover"
+      aria-hidden="true"
+    >
+      <source src={video_url} type="video/mp4" />
+    </video>
+  )}
+
+  {isYouTube && youtubeId && (
+    <iframe
+      class="absolute inset-0 w-full h-full pointer-events-none"
+      src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&showinfo=0`}
+      allow="autoplay"
+      style="transform: scale(1.5);"
+      title="Video de fondo"
+      aria-hidden="true"
+    />
+  )}
+
+  <div
+    class="absolute inset-0 z-[1]"
+    style={`background-color: rgba(0,0,0,${overlay_opacity});`}
+    aria-hidden="true"
+  />
+
+  <div class="hero-content text-center relative z-10">
+    <div class="max-w-2xl text-base-content">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        {headline}
+      </h1>
+
+      {subheadline && !subheadline.includes("{{") && (
+        <p class="text-xl md:text-2xl mb-8 opacity-90">
+          {subheadline}
+        </p>
+      )}
+
+      {cta_primary?.text && (
+        <a href={cta_primary.href || "#"} class="btn btn-primary btn-lg">
+          {cta_primary.text}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

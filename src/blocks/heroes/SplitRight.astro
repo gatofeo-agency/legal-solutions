@@ -1,0 +1,63 @@
+---
+const DEFAULT_IMAGE = "https://placehold.co/800x600/e2e8f0/64748b?text=Hero+Image";
+
+interface Props {
+  headline: string;
+  subheadline?: string;
+  cta_primary?: { text: string; href: string };
+  cta_secondary?: { text: string; href: string };
+  image?: string;
+}
+
+const {
+  headline = "{{headline}}",
+  subheadline = "{{hero_subtitle}}",
+  cta_primary = { text: "Contactar", href: "#contacto" },
+  cta_secondary = { text: "Ver más", href: "#servicios" },
+  image = DEFAULT_IMAGE
+} = Astro.props;
+
+const hasImage = image && !image.includes("{{");
+const imgSrc = hasImage ? image : DEFAULT_IMAGE;
+const imgAlt = headline && !headline.includes("{{") ? headline : "Hero image";
+---
+
+<section class="hero min-h-[70vh] bg-base-200" aria-label="Hero">
+  <div class="hero-content flex-col lg:flex-row-reverse gap-8 lg:gap-12 py-12 w-full">
+    <div class="flex-1 text-center lg:text-left">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        {headline}
+      </h1>
+
+      {subheadline && !subheadline.includes("{{") && (
+        <p class="text-lg md:text-xl mb-8 opacity-80">
+          {subheadline}
+        </p>
+      )}
+
+      <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+        {cta_primary?.text && (
+          <a href={cta_primary.href || "#"} class="btn btn-primary btn-lg">
+            {cta_primary.text}
+          </a>
+        )}
+        {cta_secondary?.text && (
+          <a href={cta_secondary.href || "#"} class="btn btn-ghost btn-lg">
+            {cta_secondary.text}
+          </a>
+        )}
+      </div>
+    </div>
+
+    <div class="flex-1 w-full max-w-lg lg:max-w-none">
+      <img
+        src={imgSrc}
+        alt={imgAlt}
+        class="rounded-2xl shadow-2xl w-full h-auto object-cover"
+        width="800"
+        height="600"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>
